@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap");
+
+/*
+  Tema: quaderno a quadretti.
+  Carta azzurrina, quadretti, margine rosso e penna blu.
+*/
+:root {
+  --desk: #dbe6f1;
+  --paper: #fbfdff;
+  --grid: #d3e2f0;
+  --rule: #c3d5e8;
+  --ink: #1b2b6b;
+  --ink-soft: #5d6a99;
+  --ink-faint: #97a2c4;
+  --margin: #e8607a;
+  --done: #2e9d78;
+  --grid-size: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  background: var(--desk);
+  color: var(--ink);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Il foglio: quadretti + linea di margine */
+.todo-card {
+  position: relative;
+  width: min(100%, 540px);
+  padding: 36px 32px 28px 84px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 18px 40px #1b2b6b26,
+    0 2px 6px #1b2b6b1f;
+}
+
+.todo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 2px;
+  background: var(--margin);
+  opacity: 0.75;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 6px 0 28px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Form */
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 4px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fbfdffcc;
+  color: var(--ink);
+  font: inherit;
+}
+
+.task-form input::placeholder {
+  color: var(--ink-faint);
+}
+
+.task-form input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--margin);
+  background: #ffffff;
+}
+
+.task-form button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.task-form button:hover {
+  background: #2a3f94;
+}
+
+.task-form button:active {
+  transform: translateY(1px);
+}
+
+.task-form button:focus-visible,
+.delete-button:focus-visible,
+.task input:focus-visible {
+  outline: 2px solid var(--margin);
+  outline-offset: 2px;
+}
+
+/* Lista: righe come su un quaderno */
+.task-list {
+  margin: 24px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  background: #fbfdffcc;
+}
+
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Checkbox quadrata, come un quadretto da spuntare */
+.task input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #ffffff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.task input::after {
+  content: "";
+  width: 10px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2.5px solid #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.task input:checked {
+  background: var(--done);
+  border-color: var(--done);
+}
+
+.task input:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.completed span {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--margin);
+  text-decoration-thickness: 2px;
+}
+
+.delete-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.delete-button:hover {
+  background: #e8607a1f;
+  color: var(--margin);
+}
+
+/* Stato vuoto e contatore */
+.empty,
+.counter {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.empty {
+  margin: 28px 0;
+  padding: 18px 12px;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+  background: #fbfdffcc;
+  text-align: center;
+}
+
+.counter {
+  margin: 0;
+  text-align: right;
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app {
+    padding: 12px;
+  }
+
+  .todo-card {
+    padding: 28px 18px 22px 52px;
+  }
+
+  .todo-card::before {
+    left: 34px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
